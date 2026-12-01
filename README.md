@@ -1,6 +1,6 @@
 # srs-ag03-gap-analysis
 
-**AG-03** · Agent Node · phiên bản **2.2.1** · giấy phép MIT
+**AG-03** · Agent Node · phiên bản **2.3.0** · giấy phép MIT
 
 > Vietnamese-language Claude skill — one independent, reusable service of the SRS-SOP agent pipeline. Machine-readable contract: [`skill.json`](skill.json).
 
@@ -16,21 +16,21 @@ Skill là một dịch vụ độc lập, ghép lỏng: nhận đầu vào và t
 
 **Sản phẩm đầu ra:** Phiếu câu hỏi làm rõ (XLSX theo mẫu Q&A của khách) + gaps[]
 
-**Skill phía trước (cấp đầu vào):** [`srs-agmt-functional-matrix`](https://github.com/HaNguyen1409/srs-agmt-functional-matrix) `^1.1.0`
+**Skill phía trước (cấp đầu vào):** [`srs-agmt-functional-matrix`](https://github.com/HaNguyen1409/srs-agmt-functional-matrix) `^1.3.0`
 
-**Skill phía sau (dùng đầu ra):** [`srs-ag05-feature-matrix`](https://github.com/HaNguyen1409/srs-ag05-feature-matrix) `^2.0.0` · [`srs-agtq-project-overview`](https://github.com/HaNguyen1409/srs-agtq-project-overview) `^1.1.0` · [`srs-ag14-data-design`](https://github.com/HaNguyen1409/srs-ag14-data-design) `^1.0.0`
+**Skill phía sau (dùng đầu ra):** [`srs-ag05-feature-matrix`](https://github.com/HaNguyen1409/srs-ag05-feature-matrix) `^2.0.0` · [`srs-agtq-project-overview`](https://github.com/HaNguyen1409/srs-agtq-project-overview) `^1.2.0` · [`srs-ag14-data-design`](https://github.com/HaNguyen1409/srs-ag14-data-design) `^1.0.0`
 
 ## Cài đặt
 
 **Claude Code** — clone đúng phiên bản vào thư mục skill:
 
 ```bash
-git clone --branch v2.2.1 https://github.com/HaNguyen1409/srs-ag03-gap-analysis.git ~/.claude/skills/srs-ag03-gap-analysis
+git clone --branch v2.3.0 https://github.com/HaNguyen1409/srs-ag03-gap-analysis.git ~/.claude/skills/srs-ag03-gap-analysis
 ```
 
 Nâng cấp: `git -C ~/.claude/skills/srs-ag03-gap-analysis fetch --tags && git -C ~/.claude/skills/srs-ag03-gap-analysis checkout v<phiên-bản-mới>`.
 
-**claude.ai / Claude Desktop** — tải `srs-ag03-gap-analysis-v2.2.1.zip` ở trang [Releases](https://github.com/HaNguyen1409/srs-ag03-gap-analysis/releases) rồi tải lên ở phần Skills trong cài đặt.
+**claude.ai / Claude Desktop** — tải `srs-ag03-gap-analysis-v2.3.0.zip` ở trang [Releases](https://github.com/HaNguyen1409/srs-ag03-gap-analysis/releases) rồi tải lên ở phần Skills trong cài đặt.
 
 **Cả bộ** — xem [`srs-sop-skills`](https://github.com/HaNguyen1409/srs-sop-skills) (cài toàn bộ skill theo phiên bản đã khoá).
 

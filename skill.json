@@ -1,7 +1,7 @@
 {
   "$schema_version": 1,
   "name": "srs-ag03-gap-analysis",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "node_id": "AG-03",
   "kind": "agent",
   "summary": "Agent Node AG-03 (Bước B6 SOP viết SRS): phân tích khoảng trống trên REQ đã gán ID, sinh câu hỏi làm rõ có ưu tiên, phương án mặc định và cách kiểm chứng ASK (hỏi trực tiếp) hay DEMO (qua prototype). Chấm điểm nguyên 0..3. Mỗi khoảng trống gắn công việc JTBD (JOB) của khách; dự án đã có phần mềm th…",
@@ -21,7 +21,7 @@
     ]
   },
   "upstream": {
-    "srs-agmt-functional-matrix": "^1.1.0"
+    "srs-agmt-functional-matrix": "^1.3.0"
   },
   "downstream": [
     "srs-ag05-feature-matrix",

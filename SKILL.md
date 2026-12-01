@@ -1,7 +1,7 @@
 ---
 name: srs-ag03-gap-analysis
 description: "Agent Node AG-03 (Bước B6 SOP viết SRS): phân tích khoảng trống trên REQ đã gán ID, sinh câu hỏi làm rõ có ưu tiên, phương án mặc định và cách kiểm chứng ASK (hỏi trực tiếp) hay DEMO (qua prototype). Chấm điểm nguyên 0..3. Mỗi khoảng trống gắn công việc JTBD (JOB) của khách; dự án đã có phần mềm thêm loại LECH_HIEN_TRANG từ ma trận chức năng B5a. Xuất thêm phiếu câu hỏi làm rõ (XLSX) theo đúng mẫu Q&A của khách."
-version: "2.2.1"
+version: "2.3.0"
 status: active
 node_id: AG-03
 sop_step: "B6"
@@ -10,6 +10,8 @@ risk_class: TIER_1
 ---
 
 # AG-03 · Phân tích khoảng trống yêu cầu (Bước B6, SOP viết SRS)
+
+> Cập nhật 29/11/2026 (2.3.0): thêm quy tắc đặt mặc định cho chuỗi duyệt, phạm vi dữ liệu và thủ tục pháp lý (cuối Bước 6) — rút từ RCA một dự án thực tế, PROC-02 (mặc định lấy từ tên enum API, sai phạm vi) và PROC-03 (chuỗi duyệt suy luận khi văn bản pháp lý, ca kiểm thử, prototype còn chưa đọc).
 
 ## 1. [ROLE & OBJECTIVE]
 
@@ -101,6 +103,13 @@ Câu `DEMO` kèm `demo_hint` (luồng/nghiệp vụ cần thể hiện trên pro
 **Trade-off:** (1) `MAU_THUAN`, `LECH_HIEN_TRANG` tối thiểu P2. (2) Bằng điểm → ưu tiên gap liên quan nhiều REQ, rồi gap chặn B9. (3) Giới hạn `config.max_ask_per_batch` câu `ASK` ở `batch=1`; phần vượt sang `batch=2` theo P1→P2→P3 (câu `DEMO` không tính). (4) Gộp gap cùng gốc nếu một câu trả lời giải quyết tất cả. (5) Gap ưu tiên thấp + mặc định an toàn: ghi "nếu không phản hồi, áp dụng mặc định".
 
 **Quy tắc viết câu hỏi & mặc định:** mỗi câu 1 vấn đề, ngôn ngữ nghiệp vụ; dạng đóng 2–4 `answer_options` + cho chọn "Khác"; `default_option` ít rủi ro nhất, `default_basis ∈ {NGUON, SUY_LUAN}`; mặc định **không phải quyết định**; không bịa con số/tên/quy định — thiếu thì để trống và hỏi.
+
+**Mặc định cho chuỗi duyệt, phạm vi dữ liệu, thủ tục pháp lý** (ai duyệt, mấy bước, phạm vi «của mình / đơn vị / đơn vị khác», ai quyết định huỷ — rút từ RCA một dự án thực tế, PROC-02, PROC-03, 27–29/11/2026). Trước khi đặt `default_option`:
+1. Đọc mọi nguồn trong kho dự án có nói về chuỗi đó: văn bản pháp lý (điều, khoản quy định trình tự), bộ ca kiểm thử của khách, prototype khách đã chốt, biên bản họp, mẫu phiếu giấy (số chữ ký). Chưa đọc được nguồn nào (vd bản scan không có lớp chữ) thì ghi tên nguồn đó vào `evidence` là chưa đọc.
+2. Dự án đã có phần mềm: hiện trạng là hành vi đã chạy thử bằng tài khoản vai trò thật (`current_state` có dòng chạy luồng), không phải tên giá trị enum hay tên trạng thái trong đặc tả API. REQ có luồng rẽ theo giá trị chọn mà `current_state` = `CHUA_KIEM_CHUNG` → câu hỏi gắn `DEMO`, `demo_hint` ghi chạy từng giá trị với tài khoản vai trò thật.
+3. Các nguồn khác nhau về chuỗi duyệt → mỗi chuỗi một `answer_option`, ghi nguồn của từng chuỗi; gap loại `MAU_THUAN`.
+4. Mặc định chỉ được `NGUON` khi có nguồn nói đúng chuỗi đó; chuỗi tự ghép (bước không nguồn nào nói) là `SUY_LUAN` và không được chọn làm mặc định khi còn nguồn ở mục 1 chưa đọc.
+5. Khi lần chạy thử hoặc câu trả lời của khách đến sau, viết lại `evidence` và phương án của gap theo hành vi thật; không giữ giả định cũ của gap làm căn cứ cho mô hình Pha B.
 
 ---
 
